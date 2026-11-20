@@ -50,3 +50,15 @@ Modüller birbirine düz Python fonksiyonları ve sözlükler (dict) üzerinden 
 - Kod, değişken adları, yorumlar ve dokümantasyon Türkçe yazılır.
 - Her üye kendi hesabıyla ve düzenli aralıklarla commit atar. Son gün toplu yükleme yapılmaz.
 - Her üye kendi koduna tam hâkim olmalıdır, sözlü savunmada satır satır sorulacaktır.
+## ⚠️
+GitHub katkı grafiği (Contributor Insights), commit'teki e-posta adresine bakar. Adres GitHub hesabınla eşleşmezse commit sana yazılmaz ve katkın görünmez. İlk commit'inden **önce** kendi bilgisayarında şunu çalıştır:
+
+```bash
+git config --global user.name "Ad Soyad"
+git config --global user.email "github-hesabindaki-eposta@ornek.com"
+```
+
+Kontrol etmek için:
+```bash
+git config --global user.name
+git config --global user.email
