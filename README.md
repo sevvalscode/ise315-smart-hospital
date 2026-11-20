@@ -15,15 +15,6 @@ Bir hastane yerleşkesinde acil durum yönetimini 5 temel yapay zeka modülüyle
 
 Tüm algoritmaların çekirdeği (veri yapıları dahil) öğrenciler tarafından sıfırdan yazılır. Hazır arama, oyun, çıkarım veya bulanık mantık kütüphanesi kullanılmaz.
 
-## Kurulum
-```bash
-# Python 3.10 veya üzeri gerekir
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python main.py                   # Konsol demosu
-streamlit run src/arayuz/app.py  # Arayüz (Üye 11 farklı bir arayüz seçerse değişir)
-```
 
 ## Klasör Yapısı ve Kim Nerede Çalışır?
 
@@ -59,18 +50,3 @@ Modüller birbirine düz Python fonksiyonları ve sözlükler (dict) üzerinden 
 - Kod, değişken adları, yorumlar ve dokümantasyon Türkçe yazılır.
 - Her üye kendi hesabıyla ve düzenli aralıklarla commit atar. Son gün toplu yükleme yapılmaz.
 - Her üye kendi koduna tam hâkim olmalıdır, sözlü savunmada satır satır sorulacaktır.
-
-## Ekip
-| No | Rol | Ad Soyad | Öğrenci No |
-|---|---|---|---|
-| 1 | Proje Koordinatörü ve Sistem Mimarı | | |
-| 2 | Ajan ve Durum Uzayı Modelleme Uzmanı | | |
-| 3 | Bilgisiz Arama Sorumlusu | | |
-| 4 | Bilgili Arama Sorumlusu | | |
-| 5 | Arama Karşılaştırma ve Analiz Sorumlusu | | |
-| 6 | Rekabetçi Arama ve Minimax Sorumlusu | | |
-| 7 | Alfa-Beta Budama ve Analiz Sorumlusu | | |
-| 8 | Mantıksal Bilgi Tabanı Mühendisi | | |
-| 9 | Çıkarım Motoru ve Açıklama Modülü Sorumlusu | | |
-| 10 | Bulanık Denetim ve Matematiksel Modelleme | | |
-| 11 | Arayüz (GUI), Entegrasyon ve Test Sorumlusu | | |
