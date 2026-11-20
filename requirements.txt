@@ -1,0 +1,7 @@
+# Yalnızca arayüz, grafik ve veri gösterimi için kütüphane kullanılır.
+# Arama, Minimax, Alfa-Beta, kural motoru ve bulanık mantık algoritmaları SIFIRDAN yazılır.
+# Üye 11 arayüz teknolojisini değiştirirse bu dosyayı günceller.
+streamlit
+matplotlib
+pandas
+pytest

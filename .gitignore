@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+.DS_Store
+# Üretilen sonuç dosyaları depoya girmesin (klasörler .gitkeep ile korunur)
+data/sonuclar/*
+!data/sonuclar/.gitkeep

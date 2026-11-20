@@ -1,0 +1,1 @@
+Üye 8: IF-THEN kural tabanı (kurallar.json)
