@@ -1,32 +1,21 @@
-"""
-bilgili_arama.py  --  Sezgisel (bilgili) arama algoritmaları
-
-Sorumlu : Üye 4
-Modül   : 2
-Amaç    : Greedy Best-First ve A* algoritmalarını SIFIRDAN kodlamak (OPEN/CLOSED ile).
-          h(n): Manhattan ve kuş uçuşu (SLD) mesafe; kat değişimi için kural belirlenecek.
-Not     : h(n)'in neden admissible (iyimser) olduğunu savunmada açıklayabilmelisin.
-Girdi   : Üye 2'nin graf koordinatları (x, y, kat)
-Çıktı   : Üye 3 ile AYNI formatta sonuç sözlüğü (bkz. src/ortak/sozlesme.py)
-Teslim  : Üye 5'e sonuç çıktıları, Üye 11'e bulunan yol.
-"""
+"""Sezgisel (bilgili) arama algoritmaları: Greedy Best-First ve A*."""
 
 
 def manhattan(graf, dugum_a: str, dugum_b: str) -> float:
-    """Manhattan mesafesi (kat değişimi kuralı dahil)."""
-    raise NotImplementedError
+    """İki düğüm arasındaki Manhattan mesafesini döndürür."""
+    pass
 
 
 def kus_ucusu(graf, dugum_a: str, dugum_b: str) -> float:
-    """Kuş uçuşu (SLD / Öklid) mesafesi (kat değişimi kuralı dahil)."""
-    raise NotImplementedError
+    """İki düğüm arasındaki kuş uçuşu (Öklid) mesafesini döndürür."""
+    pass
 
 
 def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
-    """Açgözlü En İyi Öncelikli Arama."""
-    raise NotImplementedError
+    """Açgözlü en iyi öncelikli arama ile yolu bulur."""
+    pass
 
 
 def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
-    """A* algoritması: f(n) = g(n) + h(n)."""
-    raise NotImplementedError
+    """A* algoritması ile en düşük maliyetli yolu bulur."""
+    pass

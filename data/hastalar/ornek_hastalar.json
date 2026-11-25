@@ -1,0 +1,14 @@
+[
+  {
+    "hasta_id": "H001",
+    "konum": "ACIL_GIRIS",
+    "yas": 62,
+    "ates": 39.1,
+    "nabiz": 124,
+    "tansiyon_buyuk": 150,
+    "tansiyon_kucuk": 95,
+    "gogus_agrisi": true,
+    "agri_seviyesi": 8,
+    "tahlil": { "troponin_yuksek": true, "lokosit": 14500 }
+  }
+]

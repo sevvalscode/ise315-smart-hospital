@@ -1,1 +1,0 @@
-Üye 2: hastane grafı JSON dosyaları (kucuk.json, orta.json, buyuk.json)

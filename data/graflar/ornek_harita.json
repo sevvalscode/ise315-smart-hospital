@@ -1,0 +1,16 @@
+{
+  "harita_adi": "Kucuk_Test_Hastanesi",
+  "dugumler": {
+    "ACIL_GIRIS": { "x": 0, "y": 0, "kat": 1, "birim": "Acil Servis" },
+    "KORIDOR_1": { "x": 10, "y": 0, "kat": 1, "birim": "Koridor" },
+    "AMELIYATHANE_1": { "x": 10, "y": 20, "kat": 2, "birim": "Ameliyathane" }
+  },
+  "kenarlar": [
+    { "kaynak": "ACIL_GIRIS", "hedef": "KORIDOR_1", "maliyet": 10, "yonlu": false },
+    { "kaynak": "KORIDOR_1", "hedef": "AMELIYATHANE_1", "maliyet": 25, "yonlu": false }
+  ],
+  "birim_dugumleri": {
+    "AMELIYATHANE": "AMELIYATHANE_1",
+    "YOGUN_BAKIM": "AMELIYATHANE_1"
+  }
+}

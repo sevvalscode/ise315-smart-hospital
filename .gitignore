@@ -4,6 +4,4 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
-# Üretilen sonuç dosyaları depoya girmesin (klasörler .gitkeep ile korunur)
-data/sonuclar/*
-!data/sonuclar/.gitkeep
+.pytest_cache/

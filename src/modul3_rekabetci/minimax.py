@@ -1,14 +1,11 @@
-"""
-minimax.py  --  Minimax algoritması
-
-Sorumlu : Üye 6
-Modül   : 3
-Amaç    : Minimax'ı SIFIRDAN kodlamak. Derinlik sınırı parametre olacak.
-          Çalışırken ziyaret edilen düğüm sayısı sayılacak.
-Teslim  : Üye 7'ye ziyaret edilen düğüm sayısı; Üye 11'e seçilen hamle.
-"""
+"""Minimax algoritması ile kaynak paylaşımı kararı verir."""
 
 
-def minimax(durum, derinlik: int, maksimize_mi: bool, degerlendirme) -> dict:
-    """Çıktı: {"en_iyi_hamle": ..., "deger": ..., "ziyaret_edilen_dugum": ...}"""
-    raise NotImplementedError
+def minimax(durum, derinlik: int, maksimize_eden: bool) -> float:
+    """Durumun Minimax değerini döndürür."""
+    pass
+
+
+def minimax_karar(durum, derinlik: int):
+    """Minimax'a göre en iyi hamleyi döndürür."""
+    pass

@@ -1,17 +1,16 @@
-"""
-peas.py  --  PEAS tablolarının koda dökümü (isteğe bağlı gösterim için)
+"""Ajan mimarisi: PEAS tabloları ve ortam karakterizasyonu."""
 
-Sorumlu : Üye 2
-Modül   : 1 (Ajan Mimarisi ve PEAS Tasarımı)
-Amaç    : Acil Müdahale Koordinatörü ve Sedye/İlaç Robotu için
-          Performance, Environment, Actuators, Sensors tablolarını sözlük olarak tutmak.
-          Arayüz bu sözlükleri tablo olarak gösterebilir.
-Teslim  : Üye 1'e rapor metni (docs/modul1_peas.md), Üye 11'e arayüz için PEAS verisi.
-"""
 
-# TODO (Üye 2): Her ajan için PEAS sözlüğünü ve ortam özelliklerini (gözlemlenebilirlik,
-#               deterministik/stokastik, epizodik/ardışık, statik/dinamik, tek/çoklu ajan)
-#               gerekçeleriyle yaz.
-ACIL_KOORDINATOR_PEAS = {}
-SEDYE_ROBOTU_PEAS = {}
-ORTAM_OZELLIKLERI = {}
+def acil_koordinator_peas() -> dict:
+    """Acil Müdahale Koordinatörü ajanının PEAS tablosunu döndürür."""
+    pass
+
+
+def sedye_robotu_peas() -> dict:
+    """Sedye/İlaç Robotu ajanının PEAS tablosunu döndürür."""
+    pass
+
+
+def ortam_ozellikleri() -> dict:
+    """Ortamın gözlemlenebilirlik, determinizm ve dinamizm özelliklerini döndürür."""
+    pass

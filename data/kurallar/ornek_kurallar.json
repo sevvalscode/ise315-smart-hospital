@@ -1,0 +1,13 @@
+[
+  {
+    "kural_id": "K01",
+    "oncelik": 10,
+    "kosullar": [
+      { "alan": "gogus_agrisi", "operator": "==", "deger": true },
+      { "alan": "nabiz", "operator": ">=", "deger": 120 }
+    ],
+    "sonuc_on_tani": "Akut Kardiyak Risk",
+    "risk_seviyesi": "YUKSEK",
+    "hedef_birim": "AMELIYATHANE"
+  }
+]

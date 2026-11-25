@@ -1,27 +1,26 @@
-"""
-oyun_durumu.py  --  Kaynak paylaşım oyununun tanımı
-
-Sorumlu : Üye 6
-Modül   : 3
-Amaç    : Acil Vaka Triyaj Masası (MAX) ile Planlı Operasyon Yönetimi (MIN) arasındaki
-          iki oyunculu, sıfır toplamlı kaynak paylaşım oyununu tanımlamak.
-          Kaynaklar: yoğun bakım yatağı, ameliyathane, cerrahi ekip.
-İçerik  : Oyun durumu, yapılabilir hamleler, hamle uygulama, bitiş durumu.
-Teslim  : Üye 7'ye oyun ağacı yapısı; Üye 11'e oyun ağacı çıktısı.
-"""
+"""Kaynak paylaşımı oyununun durumunu ve hamlelerini tanımlar."""
 
 
 class OyunDurumu:
-    """Oyunun bir anlık durumu (boş kaynaklar, bekleyen vakalar, sıra kimde vb.)."""
+    """İki oyunculu, sıfır toplamlı kaynak paylaşımı durumu."""
+
+    def __init__(self, kaynaklar: dict):
+        """Başlangıç kaynak durumundan oyun durumunu kurar."""
+        pass
 
     def hamleler(self) -> list:
-        """Mevcut durumdan yapılabilecek hamleler."""
-        raise NotImplementedError
+        """MAX oyuncusunun yapabileceği geçerli hamleleri döndürür."""
+        pass
 
-    def hamle_uygula(self, hamle) -> "OyunDurumu":
-        """Hamleyi uygulayıp yeni durumu döndürür."""
-        raise NotImplementedError
+    def uygula(self, hamle) -> "OyunDurumu":
+        """Hamleyi uygulayıp yeni oyun durumunu döndürür."""
+        pass
 
-    def bitti_mi(self) -> bool:
-        """Oyun bitiş durumu."""
-        raise NotImplementedError
+    def terminal_mi(self) -> bool:
+        """Durumun oyun sonu olup olmadığını döndürür."""
+        pass
+
+
+def baslangic_durumu(kaynaklar: dict) -> "OyunDurumu":
+    """Kaynak sözlüğünden başlangıç oyun durumunu oluşturur."""
+    pass

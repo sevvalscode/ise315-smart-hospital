@@ -1,14 +1,11 @@
-"""
-alfa_beta.py  --  Alfa-Beta budama prosedürü
-
-Sorumlu : Üye 7
-Modül   : 3
-Amaç    : Alfa-Beta'yı SIFIRDAN kodlamak; Üye 6'nın oyun ağacını kullanmak.
-          Ziyaret edilen ve budanan düğüm sayıları sayılacak.
-"""
+"""Alfa-Beta budamalı Minimax algoritması."""
 
 
-def alfa_beta(durum, derinlik: int, alfa: float, beta: float,
-              maksimize_mi: bool, degerlendirme) -> dict:
-    """Çıktı: {"en_iyi_hamle": ..., "deger": ..., "ziyaret_edilen_dugum": ..., "budanan_dugum": ...}"""
-    raise NotImplementedError
+def alfa_beta(durum, derinlik: int, alfa: float, beta: float, maksimize_eden: bool) -> float:
+    """Alfa-Beta budaması uygulanmış Minimax değerini döndürür."""
+    pass
+
+
+def alfa_beta_karar(durum, derinlik: int):
+    """Alfa-Beta'ya göre en iyi hamleyi döndürür."""
+    pass

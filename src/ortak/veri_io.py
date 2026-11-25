@@ -1,21 +1,20 @@
-"""
-veri_io.py  --  JSON okuma/yazma yardımcıları
+"""JSON dosyalarını güvenli biçimde okuyan ortak yardımcılar."""
 
-Sorumlu : Üye 1
-Amaç    : Tüm üyelerin aynı şekilde dosya okuyup yazması için tek yer.
-          Böylece herkes kendi dosya okuma kodunu yazmak zorunda kalmaz.
-Kullanan: Tüm modüller
-"""
 import json
 
 
-def json_yukle(dosya_yolu: str) -> dict:
-    """JSON dosyasını okuyup Python sözlüğü olarak döndürür (UTF-8, Türkçe karakter güvenli)."""
-    with open(dosya_yolu, "r", encoding="utf-8") as f:
-        return json.load(f)
+def json_oku(dosya_yolu: str):
+    """UTF-8 kodlanmış JSON dosyasını okuyup Python nesnesi döndürür.
 
-
-def json_kaydet(veri: dict, dosya_yolu: str) -> None:
-    """Sözlüğü okunabilir (girintili) JSON olarak kaydeder."""
-    with open(dosya_yolu, "w", encoding="utf-8") as f:
-        json.dump(veri, f, ensure_ascii=False, indent=2)
+    Dosya yoksa FileNotFoundError, içerik bozuksa açıklayıcı bir
+    ValueError yükseltir.
+    """
+    try:
+        with open(dosya_yolu, "r", encoding="utf-8") as dosya:
+            return json.load(dosya)
+    except FileNotFoundError as hata:
+        raise FileNotFoundError(f"JSON dosyası bulunamadı: {dosya_yolu}") from hata
+    except json.JSONDecodeError as hata:
+        raise ValueError(
+            f"Geçersiz JSON: {dosya_yolu} (satır {hata.lineno}, sütun {hata.colno}: {hata.msg})"
+        ) from hata

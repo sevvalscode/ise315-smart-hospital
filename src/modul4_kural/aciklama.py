@@ -1,13 +1,6 @@
-"""
-aciklama.py  --  Açıklama mekanizması (Explanation Facility)
-
-Sorumlu : Üye 9
-Modül   : 4
-Amaç    : "Bu karar neden verildi?" sorusuna işletilen kuralları adım adım anlatan
-          metni üretmek.
-"""
+"""Verilen kararın hangi kurallara dayandığını açıklar."""
 
 
-def aciklama_uret(islenen_kurallar: list) -> str:
-    """İşletilen kurallar sırasından okunabilir Türkçe açıklama metni üretir."""
-    raise NotImplementedError
+def karar_aciklamasi(karar: dict, kurallar: list) -> str:
+    """Kararı üreten kural zincirini okunabilir metne dönüştürür."""
+    pass
