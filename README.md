@@ -44,22 +44,19 @@ tests/
 ```
 
 ## Sorumluluklar
-
-| Klasör / Dosya | Sahibi |
-|---|---|
-| `main.py` | Üye 1 + Üye 11 |
-| `src/ortak/` | Üye 1 |
-| `src/modul1_ajan/, src/modul2_arama/hastane_grafi.py` | Üye 2 |
-| `src/modul2_arama/bilgisiz_arama.py` | Üye 3 |
-| `src/modul2_arama/bilgili_arama.py` | Üye 4 |
-| `src/modul2_arama/karsilastirma.py` | Üye 5 |
-| `src/modul3_rekabetci/oyun_durumu.py`, `minimax.py` | Üye 6 |
-| `src/modul3_rekabetci/alfa_beta.py`, `budama_analizi.py` | Üye 7 |
-| `src/modul4_kural/bilgi_tabani.py` | Üye 8 |
-| `src/modul4_kural/cikarim_motoru.py`, `aciklama.py` | Üye 9 |
-| `src/modul5_bulanik/` | Üye 10 |
-| `src/arayuz/` | Üye 11 |
-| `data/`, `tests/`, `docs/` | İlgili üyeler |
+| Üye | Rol / Sorumluluk Alanı | Sorumlu Olduğu Klasör / Dosya | Temel Görev Tanımı |
+| :--- | :--- | :--- | :--- |
+| **Üye 1** | Proje Koordinatörü & Sistem Mimarı | `main.py`, `src/ortak/`, `docs/` (birleştirme) | Modüller arası veri akışı, mimari tasarım, JSON veri sözleşmesi, GitHub organizasyonu ve sistem entegrasyonu. |
+| **Üye 2** | Ajan & Durum Uzayı Modelleme Uzmanı | `src/modul1_ajan/peas.py`, `src/modul2_arama/hastane_grafi.py`, `data/graflar/` | PEAS formülasyonu, ortam analizi ve yerleşke durum uzayı graf modelinin ($G=(V,E)$) kurulması. |
+| **Üye 3** | Bilgisiz Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgisiz_arama.py` | BFS, DFS/IDS ve UCS çekirdek algoritmaları ve veri yapıları (OPEN/CLOSED listeleri). |
+| **Üye 4** | Bilgili Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgili_arama.py` | Greedy Best-First, $A^*$ algoritması ve sezgisel fonksiyon ($h(n)$) tasarımı. |
+| **Üye 5** | Arama Performans & Kıyaslama Sorumlusu | `src/modul2_arama/karsilastirma.py` | 5 arama algoritmasını aynı senaryolarda çalıştırıp yol maliyeti, süre ve genişletilen düğüm kıyaslaması üretme. |
+| **Üye 6** | Rekabetçi Arama & Minimax Sorumlusu | `src/modul3_rekabetci/oyun_durumu.py`, `minimax.py`, `data/kaynaklar/` | Kaynak paylaşım oyunu ağacı (durum, hamleler, bitiş koşulu) ve Minimax algoritması tasarımı. |
+| **Üye 7** | $\alpha$-$\beta$ Budama & Analiz Sorumlusu | `src/modul3_rekabetci/alfa_beta.py`, `budama_analizi.py` (ve `oyun_durumu.py` içinde statik değerlendirme) | Statik değerlendirme fonksiyonu, Alfa-Beta budama prosedürü ve Minimax vs. Alfa-Beta düğüm tasarrufu analizi. |
+| **Üye 8** | Mantıksal Bilgi Tabanı Mühendisi | `src/modul4_kural/bilgi_tabani.py`, `data/hastalar/`, `data/kurallar/` | Tıbbi olgular, en az 20–30 önerme/yüklem mantığı kuralı (IF-THEN) ve kural çakışma çözümü. |
+| **Üye 9** | Çıkarım Motoru & Açıklama Sorumlusu | `src/modul4_kural/cikarim_motoru.py`, `aciklama.py` | İleri/Geri zincirleme çıkarım işletimi ve "Neden bu karar?" açıklama mekanizması. |
+| **Üye 10** | Bulanık Denetim & Modelleme Sorumlusu | `src/modul5_bulanik/uyelik.py`, `mamdani.py`, `durulastirma.py` | Üyelik fonksiyonları, bulanıklaştırma, Mamdani kural çıkarımı ve ağırlık merkezi (centroid) durulaştırma. |
+| **Üye 11** | Arayüz (GUI) & Demo Senaryo Sorumlusu | `src/arayuz/app.py`, `src/arayuz/senaryo_uretici.py` | Çalışır canlı demo arayüzünün geliştirilmesi, rastgele senaryo üretimi ve kıyaslama senaryolarının işletimi. |
 
 ## Çalışma Kuralları
 
