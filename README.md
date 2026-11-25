@@ -47,9 +47,9 @@ tests/
 | Üye | Rol / Sorumluluk Alanı | Sorumlu Olduğu Klasör / Dosya | Temel Görev Tanımı |
 | :--- | :--- | :--- | :--- |
 | **Üye 1** | Proje Koordinatörü & Sistem Mimarı | `main.py`, `src/ortak/`, `docs/` (birleştirme) | Modüller arası veri akışı, mimari tasarım, JSON veri sözleşmesi, GitHub organizasyonu ve sistem entegrasyonu. |
-| **Üye 2** | Ajan & Durum Uzayı Modelleme Uzmanı | `src/modul1_ajan/peas.py`, `src/modul2_arama/hastane_grafi.py`, `data/graflar/` | PEAS formülasyonu, ortam analizi ve yerleşke durum uzayı graf modelinin ($G=(V,E)$) kurulması. |
+| **Üye 2** | Ajan & Durum Uzayı Modelleme Uzmanı | `src/modul1_ajan/peas.py`, `src/modul2_arama/hastane_grafi.py`, `data/graflar/` | PEAS formülasyonu, ortam analizi ve yerleşke durum uzayı graf modelinin (G = (V, E)) kurulması. |
 | **Üye 3** | Bilgisiz Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgisiz_arama.py` | BFS, DFS/IDS ve UCS çekirdek algoritmaları ve veri yapıları (OPEN/CLOSED listeleri). |
-| **Üye 4** | Bilgili Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgili_arama.py` | Greedy Best-First, $A^*$ algoritması ve sezgisel fonksiyon ($h(n)$) tasarımı. |
+| **Üye 4** | Bilgili Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgili_arama.py` | Greedy Best-First, $A^*$ algoritması ve sezgisel fonksiyon (h(n))tasarımı. |
 | **Üye 5** | Arama Performans & Kıyaslama Sorumlusu | `src/modul2_arama/karsilastirma.py` | 5 arama algoritmasını aynı senaryolarda çalıştırıp yol maliyeti, süre ve genişletilen düğüm kıyaslaması üretme. |
 | **Üye 6** | Rekabetçi Arama & Minimax Sorumlusu | `src/modul3_rekabetci/oyun_durumu.py`, `minimax.py`, `data/kaynaklar/` | Kaynak paylaşım oyunu ağacı (durum, hamleler, bitiş koşulu) ve Minimax algoritması tasarımı. |
 | **Üye 7** | $\alpha$-$\beta$ Budama & Analiz Sorumlusu | `src/modul3_rekabetci/alfa_beta.py`, `budama_analizi.py` (ve `oyun_durumu.py` içinde statik değerlendirme) | Statik değerlendirme fonksiyonu, Alfa-Beta budama prosedürü ve Minimax vs. Alfa-Beta düğüm tasarrufu analizi. |
