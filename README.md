@@ -60,8 +60,7 @@ tests/
 
 ## Çalışma Kuralları
 
-- Herkes yalnızca kendi klasöründeki dosyalarda çalışır.
-- Kod, değişken adları, yorumlar ve dokümantasyon Türkçe yazılır.
+- Herkes kendi klasöründeki dosyalarda çalışır.
 - JSON dosyaları yalnızca `src/ortak/veri_io.py` içindeki `json_oku()` ile okunur.
 - Şemalar `docs/veri_sozlesmesi.md` ve `src/ortak/sozlesme.py` ile birebir uyumlu olmalıdır.
 
