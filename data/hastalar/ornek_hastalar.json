@@ -1,6 +1,7 @@
 [
   {
     "hasta_id": "H001",
+    "vaka_turu": "acil",
     "konum": "ACIL_GIRIS",
     "yas": 62,
     "ates": 39.1,
@@ -9,6 +10,14 @@
     "tansiyon_kucuk": 95,
     "gogus_agrisi": true,
     "agri_seviyesi": 8,
-    "tahlil": { "troponin_yuksek": true, "lokosit": 14500 }
+    "tahlil": {
+      "troponin_yuksek": true,
+      "lokosit": null
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 1,
+      "cerrahi_ekip": 1
+    }
   }
 ]

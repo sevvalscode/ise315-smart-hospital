@@ -1,0 +1,20 @@
+[
+  {
+    "vaka_id": "P001",
+    "oncelik_puani": 60.0,
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 1,
+      "cerrahi_ekip": 1
+    }
+  },
+  {
+    "vaka_id": "P002",
+    "oncelik_puani": 45.0,
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 0,
+      "ameliyathane": 1,
+      "cerrahi_ekip": 1
+    }
+  }
+]
