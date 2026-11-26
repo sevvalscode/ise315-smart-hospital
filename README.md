@@ -78,6 +78,10 @@ Kontrol etmek için:
 ```bash
 git config --global user.name
 git config --global user.email
+```
+
+## Sistem Mimarisi
+![Sistem Mimarisi](docs/mimari_diyagram_sonhali.png)
 
 
-   <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1a15d319-4ffb-441a-9c4a-89ba47a82d17" />
+
