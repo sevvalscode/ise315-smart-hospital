@@ -27,8 +27,10 @@ data/
 ├── graflar/ornek_harita.json
 ├── hastalar/ornek_hastalar.json
 ├── kurallar/ornek_kurallar.json
-└── kaynaklar/kaynaklar.json
+└── kaynaklar/kaynaklar.json, planli_vakalar.json
 docs/
+├── mimari_diyagram_sonhali.drawio
+├── mimari_diyagram_sonhali.png
 ├── peas.md
 └── veri_sozlesmesi.md
 src/
@@ -76,3 +78,7 @@ Kontrol etmek için:
 ```bash
 git config --global user.name
 git config --global user.email
+
+
+## Sistem Mimarisi
+![Sistem Mimarisi](docs/mimari_diyagram_sonhali.png)
