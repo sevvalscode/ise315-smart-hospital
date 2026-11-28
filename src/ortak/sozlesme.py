@@ -6,7 +6,7 @@ edilir; bu değerler doğrulama hatası sayılmaz.
 """
 
 HARITA_ZORUNLU_ANAHTARLARI = ("harita_adi", "maliyet_birimi", "dugumler", "kenarlar", "birim_dugumleri")
-DUGUM_ZORUNLU_ANAHTARLARI = ("x", "y", "kat", "birim")
+DUGUM_ZORUNLU_ANAHTARLARI = ("x", "y", "kat", "blok", "birim")
 KENAR_ZORUNLU_ANAHTARLARI = ("kaynak", "hedef", "maliyet", "yonlu")
 HASTA_ZORUNLU_ANAHTARLARI = (
     "hasta_id",
@@ -62,15 +62,43 @@ def dogrula_harita(veri) -> bool:
         raise ValueError("harita: 'dugumler' boş olmayan bir sözlük olmalıdır.")
     for dugum_adi, dugum in dugumler.items():
         _zorunlu_anahtarlari_kontrol_et(dugum, DUGUM_ZORUNLU_ANAHTARLARI, f"düğüm {dugum_adi}")
+        for koordinat in ("x", "y"):
+            deger = dugum[koordinat]
+            if not isinstance(deger, (int, float)) or isinstance(deger, bool):
+                raise ValueError(f"düğüm {dugum_adi}: '{koordinat}' sayısal olmalıdır.")
+        if not isinstance(dugum["kat"], int) or isinstance(dugum["kat"], bool) or dugum["kat"] < 0:
+            raise ValueError(f"düğüm {dugum_adi}: 'kat' sıfır veya pozitif bir tam sayı olmalıdır.")
+        for alan in ("blok", "birim"):
+            if not isinstance(dugum[alan], str) or not dugum[alan].strip():
+                raise ValueError(f"düğüm {dugum_adi}: '{alan}' boş olmayan bir metin olmalıdır.")
 
     kenarlar = veri["kenarlar"]
     if not isinstance(kenarlar, list):
         raise ValueError("harita: 'kenarlar' bir liste olmalıdır.")
     for sira, kenar in enumerate(kenarlar):
         _zorunlu_anahtarlari_kontrol_et(kenar, KENAR_ZORUNLU_ANAHTARLARI, f"kenar #{sira}")
+        kaynak, hedef = kenar["kaynak"], kenar["hedef"]
+        if kaynak not in dugumler or hedef not in dugumler:
+            raise ValueError(f"kenar #{sira}: kaynak ve hedef haritada tanımlı düğümler olmalıdır.")
+        maliyet = kenar["maliyet"]
+        if not isinstance(maliyet, (int, float)) or isinstance(maliyet, bool) or maliyet <= 0:
+            raise ValueError(f"kenar #{sira}: 'maliyet' pozitif bir sayı olmalıdır.")
+        if not isinstance(kenar["yonlu"], bool):
+            raise ValueError(f"kenar #{sira}: 'yonlu' boolean (true/false) olmalıdır.")
+        # Katlar arası doğrudan bağlantı yalnızca asansör/merdiven geçişiyle kurulabilir.
+        if dugumler[kaynak]["kat"] != dugumler[hedef]["kat"]:
+            gecis_birimleri = {dugumler[kaynak]["birim"].casefold(), dugumler[hedef]["birim"].casefold()}
+            if not gecis_birimleri.intersection({"asansör", "asansor", "merdiven"}):
+                raise ValueError(
+                    f"kenar #{sira}: farklı katlar arasındaki bağlantıda asansör veya merdiven düğümü bulunmalıdır."
+                )
 
-    if not isinstance(veri["birim_dugumleri"], dict):
+    birim_dugumleri = veri["birim_dugumleri"]
+    if not isinstance(birim_dugumleri, dict):
         raise ValueError("harita: 'birim_dugumleri' bir sözlük olmalıdır.")
+    for birim, dugum_adi in birim_dugumleri.items():
+        if dugum_adi not in dugumler:
+            raise ValueError(f"birim_dugumleri: '{birim}' için '{dugum_adi}' geçerli bir düğüm değil.")
     return True
 
 

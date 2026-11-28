@@ -24,7 +24,7 @@ README.md
 requirements.txt
 .gitignore
 data/
-├── graflar/ornek_harita.json
+├── graflar/              ornek_harita.json, orta_harita.json, buyuk_harita.json
 ├── hastalar/ornek_hastalar.json
 ├── kurallar/ornek_kurallar.json
 └── kaynaklar/kaynaklar.json, planli_vakalar.json
@@ -32,6 +32,7 @@ docs/
 ├── mimari_diyagram_sonhali.drawio
 ├── mimari_diyagram_sonhali.png
 ├── peas.md
+├── harita_gorselleri/    Üç test haritasının görselleri
 └── veri_sozlesmesi.md
 src/
 ├── arayuz/            app.py, senaryo_uretici.py
@@ -42,7 +43,8 @@ src/
 ├── modul5_bulanik/    uyelik.py, mamdani.py, durulastirma.py
 └── ortak/             sozlesme.py, veri_io.py
 tests/
-└── test_ortak.py
+├── test_ortak.py
+└── test_uye2.py
 ```
 
 ## Sorumluluklar
@@ -85,3 +87,41 @@ git config --global user.email
 
 
 
+
+
+## Üye 2 – PEAS ve Hastane Durum Uzayı
+
+Üye 2 kapsamındaki teslim dosyaları:
+
+- `docs/peas.md`: İki ajan için PEAS tabloları, ortam karakterizasyonu ve birlikte çalışma senaryosu.
+- `src/modul1_ajan/peas.py`: PEAS ve ortam özelliklerini sözlük olarak sunan fonksiyonlar.
+- `data/graflar/ornek_harita.json`: Küçük test haritası (7 düğüm, 6 kenar).
+- `data/graflar/orta_harita.json`: Orta test haritası (12 düğüm, 11 kenar).
+- `data/graflar/buyuk_harita.json`: Büyük test haritası (18 düğüm, 18 kenar).
+- `data/graflar/README_uye2.md`: Harita kapsamı ve kod kullanım açıklaması.
+- `src/modul2_arama/hastane_grafi.py`: Ağırlıklı graf sınıfı ve JSON'dan graf yükleme.
+- `tests/test_uye2.py`: PEAS ve graf davranış testleri.
+
+### Graf veri modeli
+
+Her düğüm `x`, `y`, `kat`, `blok` ve `birim` alanlarını taşır. Her kenarda `kaynak`, `hedef`, pozitif `maliyet` (dakika) ve `yonlu` alanları bulunur. Katlar arası bağlantılar kat başına ayrı asansör/merdiven durak düğümleri üzerinden kurulur. Haritalar sentetik algoritma test verileridir; gerçek hastane planı değildir.
+
+`HastaneGrafi.komsular(dugum)` komşu düğümleri ve maliyetleri, `koordinatlar()` arayüz için konum metaverisini, `dugum_bilgisi(dugum)` ise tek düğümün tüm bilgilerini döndürür. `graf_yukle()` JSON'u yalnızca ortak `json_oku()` okuyucusuyla açar ve veri sözleşmesine göre doğrular.
+
+**Robot erişilebilirliği notu:** Harita genel hastane bağlantılarını gösterir. Merdiven kenarları genel graf içinde yer alabilir; sedye/ilaç robotunun kullanabileceği geçişler, robot yeteneklerine göre arama katmanında filtrelenmelidir. Robotun merdiven kullanabildiği varsayılmamalıdır. Asansör geçişleri robot rotası için uygun erişim seçeneğidir.
+
+### Harita görselleri
+
+- [Küçük harita](docs/harita_gorselleri/ornek_harita.png)
+- [Orta harita](docs/harita_gorselleri/orta_harita.png)
+- [Büyük harita](docs/harita_gorselleri/buyuk_harita.png)
+
+### Üye 2 testleri
+
+Proje kök dizininde:
+
+```bash
+python -m pytest -q
+```
+
+Üye 2 testleri özellikle PEAS fonksiyonlarını, üç haritanın şemaya uygunluğunu, graf yüklemeyi, yönlü/yönsüz kenarları, blok/kat/koordinat metaverisini, harita bağlantılılığını ve Manhattan sezgiseli için kenar maliyeti alt sınırını kontrol eder.

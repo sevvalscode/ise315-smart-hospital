@@ -1,0 +1,250 @@
+{
+  "harita_adi": "Buyuk_Test_Hastanesi",
+  "maliyet_birimi": "dakika",
+  "dugumler": {
+    "ACIL_GIRIS": {
+      "x": 0,
+      "y": 0,
+      "kat": 1,
+      "blok": "A Blok",
+      "birim": "Acil Servis"
+    },
+    "KORIDOR_A1": {
+      "x": 1,
+      "y": 0,
+      "kat": 1,
+      "blok": "A Blok",
+      "birim": "Koridor"
+    },
+    "KAYIT_A1": {
+      "x": 2,
+      "y": 0,
+      "kat": 1,
+      "blok": "A Blok",
+      "birim": "Hasta Kayit"
+    },
+    "GORUNTULEME_A1": {
+      "x": 2,
+      "y": 1,
+      "kat": 1,
+      "blok": "A Blok",
+      "birim": "Goruntuleme"
+    },
+    "ASANSOR_A_K1": {
+      "x": 1,
+      "y": 1,
+      "kat": 1,
+      "blok": "A Blok",
+      "birim": "Asansor"
+    },
+    "ASANSOR_A_K2": {
+      "x": 1,
+      "y": 1,
+      "kat": 2,
+      "blok": "A Blok",
+      "birim": "Asansor"
+    },
+    "KORIDOR_B2": {
+      "x": 2,
+      "y": 1,
+      "kat": 2,
+      "blok": "B Blok",
+      "birim": "Koridor"
+    },
+    "LAB_B2": {
+      "x": 3,
+      "y": 1,
+      "kat": 2,
+      "blok": "B Blok",
+      "birim": "Laboratuvar"
+    },
+    "AMELIYATHANE_B2": {
+      "x": 2,
+      "y": 2,
+      "kat": 2,
+      "blok": "B Blok",
+      "birim": "Ameliyathane"
+    },
+    "KORIDOR_B2_GUNEY": {
+      "x": 1,
+      "y": 2,
+      "kat": 2,
+      "blok": "B Blok",
+      "birim": "Koridor"
+    },
+    "MERDIVEN_B2": {
+      "x": 3,
+      "y": 2,
+      "kat": 2,
+      "blok": "B Blok",
+      "birim": "Merdiven"
+    },
+    "MERDIVEN_B3": {
+      "x": 3,
+      "y": 2,
+      "kat": 3,
+      "blok": "B Blok",
+      "birim": "Merdiven"
+    },
+    "KORIDOR_B3": {
+      "x": 2,
+      "y": 2,
+      "kat": 3,
+      "blok": "B Blok",
+      "birim": "Koridor"
+    },
+    "YOGUN_BAKIM_B3": {
+      "x": 1,
+      "y": 2,
+      "kat": 3,
+      "blok": "B Blok",
+      "birim": "Yogun Bakim"
+    },
+    "ASANSOR_C_K2": {
+      "x": 4,
+      "y": 1,
+      "kat": 2,
+      "blok": "C Blok",
+      "birim": "Asansor"
+    },
+    "ASANSOR_C_K3": {
+      "x": 4,
+      "y": 1,
+      "kat": 3,
+      "blok": "C Blok",
+      "birim": "Asansor"
+    },
+    "POLIKLINIK_C3": {
+      "x": 5,
+      "y": 1,
+      "kat": 3,
+      "blok": "C Blok",
+      "birim": "Poliklinik"
+    },
+    "KORIDOR_C3": {
+      "x": 5,
+      "y": 2,
+      "kat": 3,
+      "blok": "C Blok",
+      "birim": "Koridor"
+    }
+  },
+  "kenarlar": [
+    {
+      "kaynak": "ACIL_GIRIS",
+      "hedef": "KORIDOR_A1",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_A1",
+      "hedef": "KAYIT_A1",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KAYIT_A1",
+      "hedef": "GORUNTULEME_A1",
+      "maliyet": 3,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_A1",
+      "hedef": "ASANSOR_A_K1",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "ASANSOR_A_K1",
+      "hedef": "ASANSOR_A_K2",
+      "maliyet": 4,
+      "yonlu": false
+    },
+    {
+      "kaynak": "ASANSOR_A_K2",
+      "hedef": "KORIDOR_B2",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_B2",
+      "hedef": "LAB_B2",
+      "maliyet": 3,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_B2",
+      "hedef": "AMELIYATHANE_B2",
+      "maliyet": 3,
+      "yonlu": false
+    },
+    {
+      "kaynak": "AMELIYATHANE_B2",
+      "hedef": "KORIDOR_B2_GUNEY",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "AMELIYATHANE_B2",
+      "hedef": "MERDIVEN_B2",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "MERDIVEN_B2",
+      "hedef": "MERDIVEN_B3",
+      "maliyet": 3,
+      "yonlu": false
+    },
+    {
+      "kaynak": "MERDIVEN_B3",
+      "hedef": "KORIDOR_B3",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_B3",
+      "hedef": "YOGUN_BAKIM_B3",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_B2",
+      "hedef": "ASANSOR_C_K2",
+      "maliyet": 4,
+      "yonlu": false
+    },
+    {
+      "kaynak": "ASANSOR_C_K2",
+      "hedef": "ASANSOR_C_K3",
+      "maliyet": 4,
+      "yonlu": false
+    },
+    {
+      "kaynak": "ASANSOR_C_K3",
+      "hedef": "POLIKLINIK_C3",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "POLIKLINIK_C3",
+      "hedef": "KORIDOR_C3",
+      "maliyet": 2,
+      "yonlu": false
+    },
+    {
+      "kaynak": "KORIDOR_B2_GUNEY",
+      "hedef": "MERDIVEN_B2",
+      "maliyet": 2,
+      "yonlu": false
+    }
+  ],
+  "birim_dugumleri": {
+    "ACIL_SERVIS": "ACIL_GIRIS",
+    "GORUNTULEME": "GORUNTULEME_A1",
+    "LABORATUVAR": "LAB_B2",
+    "AMELIYATHANE": "AMELIYATHANE_B2",
+    "YOGUN_BAKIM": "YOGUN_BAKIM_B3",
+    "POLIKLINIK": "POLIKLINIK_C3"
+  }
+}

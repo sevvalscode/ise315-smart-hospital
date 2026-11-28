@@ -19,21 +19,26 @@ Zorunlu anahtarlar `src/ortak/sozlesme.py` içindeki doğrulama fonksiyonlarıyl
   "harita_adi": "Kucuk_Test_Hastanesi",
   "maliyet_birimi": "dakika",
   "dugumler": {
-    "ACIL_GIRIS": { "x": 0, "y": 0, "kat": 1, "birim": "Acil Servis" },
-    "KORIDOR_1": { "x": 10, "y": 0, "kat": 1, "birim": "Koridor" },
-    "ASANSOR_1": { "x": 10, "y": 10, "kat": 1, "birim": "Asansor" },
-    "AMELIYATHANE_1": { "x": 10, "y": 20, "kat": 2, "birim": "Ameliyathane" },
-    "YOGUN_BAKIM_1": { "x": 30, "y": 20, "kat": 2, "birim": "Yogun Bakim" }
+    "ACIL_GIRIS": { "x": 0, "y": 0, "kat": 1, "blok": "A Blok", "birim": "Acil Servis" },
+    "KORIDOR_A1": { "x": 1, "y": 0, "kat": 1, "blok": "A Blok", "birim": "Koridor" },
+    "ASANSOR_A_K1": { "x": 1, "y": 1, "kat": 1, "blok": "A Blok", "birim": "Asansor" },
+    "ASANSOR_A_K2": { "x": 1, "y": 1, "kat": 2, "blok": "A Blok", "birim": "Asansor" },
+    "KORIDOR_B2": { "x": 2, "y": 1, "kat": 2, "blok": "B Blok", "birim": "Koridor" },
+    "AMELIYATHANE_B2": { "x": 3, "y": 1, "kat": 2, "blok": "B Blok", "birim": "Ameliyathane" },
+    "YOGUN_BAKIM_B2": { "x": 2, "y": 2, "kat": 2, "blok": "B Blok", "birim": "Yogun Bakim" }
   },
   "kenarlar": [
-    { "kaynak": "ACIL_GIRIS", "hedef": "KORIDOR_1", "maliyet": 2, "yonlu": false },
-    { "kaynak": "KORIDOR_1", "hedef": "ASANSOR_1", "maliyet": 2, "yonlu": false },
-    { "kaynak": "ASANSOR_1", "hedef": "AMELIYATHANE_1", "maliyet": 4, "yonlu": false },
-    { "kaynak": "ASANSOR_1", "hedef": "YOGUN_BAKIM_1", "maliyet": 5, "yonlu": false }
+    { "kaynak": "ACIL_GIRIS", "hedef": "KORIDOR_A1", "maliyet": 2, "yonlu": false },
+    { "kaynak": "KORIDOR_A1", "hedef": "ASANSOR_A_K1", "maliyet": 2, "yonlu": false },
+    { "kaynak": "ASANSOR_A_K1", "hedef": "ASANSOR_A_K2", "maliyet": 4, "yonlu": false },
+    { "kaynak": "ASANSOR_A_K2", "hedef": "KORIDOR_B2", "maliyet": 2, "yonlu": false },
+    { "kaynak": "KORIDOR_B2", "hedef": "AMELIYATHANE_B2", "maliyet": 3, "yonlu": false },
+    { "kaynak": "KORIDOR_B2", "hedef": "YOGUN_BAKIM_B2", "maliyet": 2, "yonlu": false }
   ],
   "birim_dugumleri": {
-    "AMELIYATHANE": "AMELIYATHANE_1",
-    "YOGUN_BAKIM": "YOGUN_BAKIM_1"
+    "ACIL_SERVIS": "ACIL_GIRIS",
+    "AMELIYATHANE": "AMELIYATHANE_B2",
+    "YOGUN_BAKIM": "YOGUN_BAKIM_B2"
   }
 }
 ```
@@ -42,9 +47,13 @@ Zorunlu anahtarlar `src/ortak/sozlesme.py` içindeki doğrulama fonksiyonlarıyl
 |---|---|---|
 | `harita_adi` | metin | Haritanın adı |
 | `maliyet_birimi` | metin | Kenar maliyetlerinin birimi (`dakika`) |
-| `dugumler` | sözlük | Düğüm adı → `{x, y, kat, birim}` |
+| `dugumler` | sözlük | Düğüm adı → `{x, y, kat, blok, birim}` |
 | `kenarlar` | liste | `{kaynak, hedef, maliyet, yonlu}` |
 | `birim_dugumleri` | sözlük | Birim adı → temsilci düğüm adı |
+
+Düğüm alanları: `x` ve `y` sayısal koordinatlar, `kat` sıfır veya pozitif tam sayı, `blok` (ör. `A Blok`) ve `birim` boş olmayan metindir. Her kenarın uçları tanımlı düğüm olmalı; maliyeti pozitif dakika değeri, `yonlu` alanı boolean olmalıdır. Katlar arası bağlantılarda en az bir uç asansör veya merdiven düğümü olmalıdır.
+
+Asansör ve merdiven durakları kat başına ayrı düğüm olarak modellenir (ör. `ASANSOR_A_K1` ve `ASANSOR_A_K2`); bu düğümler arasındaki kenar katlar arası geçişi temsil eder. Koordinatlar görsel yerleşim için soyut ızgara birimleridir; test haritalarında her kenarın dakika maliyeti, uç koordinatlar arasındaki Manhattan uzaklığından küçük seçilmemiştir. Böylece koordinatlardan hesaplanan Manhattan sezgiseli rota maliyetini olduğundan büyük tahmin etmez.
 
 Doğrulama: `dogrula_harita()`
 
