@@ -1,6 +1,13 @@
 """Sezgisel (bilgili) arama algoritmaları: Greedy Best-First ve A*."""
 import time
 
+def _dugumleri_dogrula(graf, baslangic: str, hedef: str) -> None:
+    """Başlangıç ve hedef düğümlerinin grafta bulunduğunu doğrular."""
+    if baslangic not in graf.dugumler:
+        raise KeyError(f"Graf içinde '{baslangic}' adlı başlangıç düğümü bulunamadı.")
+    if hedef not in graf.dugumler:
+        raise KeyError(f"Graf içinde '{hedef}' adlı hedef düğümü bulunamadı.")
+
 def manhattan(graf, dugum_a: str, dugum_b: str) -> float:
     """İki düğüm arasındaki Manhattan mesafesini döndürür."""
     bilgi_a = graf.dugum_bilgisi(dugum_a)
@@ -24,6 +31,7 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
     """Açgözlü en iyi öncelikli arama ile yolu bulur."""
 
     baslangic_zamani = time.perf_counter()
+    _dugumleri_dogrula(graf, baslangic, hedef)
 
     # OPEN ve CLOSED listeleri (Sıradaki düğümleri ve incelenen düğümleri tutar)
     open_list = [baslangic]
@@ -48,7 +56,7 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
         # Hedef bulunduysa yolu oluştur.
         if mevcut == hedef:
             yol = []
-            genisletilen_dugum = len(closed_list) + 1 if baslangic != hedef else 0
+            genisletilen_dugum = len(closed_list) + 1
             dugum = hedef
 
             while dugum is not None:
@@ -102,6 +110,7 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
 def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
     """A* algoritması ile en düşük maliyetli yolu bulur."""
     baslangic_zamani = time.perf_counter()
+    _dugumleri_dogrula(graf, baslangic, hedef)
 
     # OPEN ve CLOSED listeleri
     open_list = [baslangic]
@@ -129,9 +138,9 @@ def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
         # Hedef bulunduysa yolu oluştur.
         if mevcut == hedef:
             yol = []
-            if baslangic != hedef:
-             genisletilen_dugum += 1
+            genisletilen_dugum += 1
             dugum = hedef
+            
             while dugum is not None:
                 yol.append(dugum)
                 dugum = ebeveyn[dugum]
