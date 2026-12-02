@@ -19,5 +19,194 @@
       "ameliyathane": 1,
       "cerrahi_ekip": 1
     }
+  },
+  {
+    "hasta_id": "H002",
+    "vaka_turu": "acil",
+    "konum": "ACIL_GIRIS",
+    "yas": 71,
+    "ates": 39.6,
+    "nabiz": 132,
+    "tansiyon_buyuk": 84,
+    "tansiyon_kucuk": 52,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 6,
+    "tahlil": {
+      "troponin_yuksek": false,
+      "lokosit": 18400
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
+  },
+  {
+    "hasta_id": "H003",
+    "vaka_turu": "acil",
+    "konum": "ACIL_GIRIS",
+    "yas": 68,
+    "ates": 36.8,
+    "nabiz": 96,
+    "tansiyon_buyuk": 195,
+    "tansiyon_kucuk": 122,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 7,
+    "tahlil": {
+      "troponin_yuksek": false,
+      "lokosit": 7800
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
+  },
+  {
+    "hasta_id": "H004",
+    "vaka_turu": "acil",
+    "konum": "KORIDOR_A1",
+    "yas": 76,
+    "ates": 36.2,
+    "nabiz": 42,
+    "tansiyon_buyuk": 85,
+    "tansiyon_kucuk": 55,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 3,
+    "tahlil": {
+      "troponin_yuksek": null,
+      "lokosit": null
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
+  },
+  {
+    "hasta_id": "H005",
+    "vaka_turu": "acil",
+    "konum": "ACIL_GIRIS",
+    "yas": 48,
+    "ates": 36.9,
+    "nabiz": 88,
+    "tansiyon_buyuk": 142,
+    "tansiyon_kucuk": 88,
+    "gogus_agrisi": true,
+    "agri_seviyesi": 7,
+    "tahlil": {
+      "troponin_yuksek": true,
+      "lokosit": 8100
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 1,
+      "cerrahi_ekip": 1
+    }
+  },
+  {
+    "hasta_id": "H006",
+    "vaka_turu": "acil",
+    "konum": "ACIL_GIRIS",
+    "yas": 34,
+    "ates": 37.8,
+    "nabiz": 112,
+    "tansiyon_buyuk": 105,
+    "tansiyon_kucuk": 68,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 9,
+    "tahlil": {
+      "troponin_yuksek": false,
+      "lokosit": 14200
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 0,
+      "ameliyathane": 1,
+      "cerrahi_ekip": 1
+    }
+  },
+  {
+    "hasta_id": "H007",
+    "vaka_turu": "acil",
+    "konum": "KORIDOR_A1",
+    "yas": 41,
+    "ates": 38.6,
+    "nabiz": 104,
+    "tansiyon_buyuk": 122,
+    "tansiyon_kucuk": 78,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 4,
+    "tahlil": {
+      "troponin_yuksek": null,
+      "lokosit": 13100
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 0,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
+  },
+  {
+    "hasta_id": "H008",
+    "vaka_turu": "acil",
+    "konum": "ACIL_GIRIS",
+    "yas": 79,
+    "ates": 34.7,
+    "nabiz": 54,
+    "tansiyon_buyuk": 94,
+    "tansiyon_kucuk": 60,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 2,
+    "tahlil": {
+      "troponin_yuksek": false,
+      "lokosit": 6400
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 1,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
+  },
+  {
+    "hasta_id": "H009",
+    "vaka_turu": "acil",
+    "konum": "ACIL_GIRIS",
+    "yas": 24,
+    "ates": 37.9,
+    "nabiz": 84,
+    "tansiyon_buyuk": 118,
+    "tansiyon_kucuk": 76,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 3,
+    "tahlil": {
+      "troponin_yuksek": false,
+      "lokosit": 8500
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 0,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
+  },
+  {
+    "hasta_id": "H010",
+    "vaka_turu": "acil",
+    "konum": "KORIDOR_B2",
+    "yas": 30,
+    "ates": 36.6,
+    "nabiz": 74,
+    "tansiyon_buyuk": 120,
+    "tansiyon_kucuk": 80,
+    "gogus_agrisi": false,
+    "agri_seviyesi": 2,
+    "tahlil": {
+      "troponin_yuksek": null,
+      "lokosit": null
+    },
+    "kaynak_ihtiyaci": {
+      "yogun_bakim_yatagi": 0,
+      "ameliyathane": 0,
+      "cerrahi_ekip": 0
+    }
   }
 ]

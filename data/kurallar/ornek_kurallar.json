@@ -10,5 +10,314 @@
     "sonuc_on_tani": "Akut Kardiyak Risk",
     "risk_seviyesi": "YUKSEK",
     "onerilen_birim": "AMELIYATHANE"
+  },
+  {
+    "kural_id": "K02",
+    "oncelik": 1,
+    "kosul_birlestirme": "OR",
+    "kosullar": [
+      { "alan": "tansiyon_buyuk", "operator": ">=", "deger": 180 },
+      { "alan": "tansiyon_kucuk", "operator": ">=", "deger": 120 }
+    ],
+    "sonuc_on_tani": "Yüksek Tansiyon Krizi (Hipertansif Kriz)",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K03",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "tansiyon_buyuk", "operator": "<=", "deger": 90 },
+      { "alan": "nabiz", "operator": ">=", "deger": 110 }
+    ],
+    "sonuc_on_tani": "Düşük Tansiyon ve Şok Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K04",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": ">=", "deger": 39.5 },
+      { "alan": "nabiz", "operator": ">=", "deger": 120 }
+    ],
+    "sonuc_on_tani": "Yüksek Ateş ve Hızlı Nabız Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K05",
+    "oncelik": 1,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "gogus_agrisi", "operator": "==", "deger": true },
+      { "alan": "troponin_yuksek", "operator": "==", "deger": true }
+    ],
+    "sonuc_on_tani": "Kalp Krizi Şüphesi (Troponin Yüksek)",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "AMELIYATHANE"
+  },
+  {
+    "kural_id": "K06",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "agri_seviyesi", "operator": ">=", "deger": 8 },
+      { "alan": "gogus_agrisi", "operator": "==", "deger": false }
+    ],
+    "sonuc_on_tani": "Şiddetli Akut Ağrı / Travma Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "AMELIYATHANE"
+  },
+  {
+    "kural_id": "K07",
+    "oncelik": 3,
+    "kosul_birlestirme": "OR",
+    "kosullar": [
+      { "alan": "tansiyon_buyuk", "operator": ">=", "deger": 160 },
+      { "alan": "tansiyon_kucuk", "operator": ">=", "deger": 100 }
+    ],
+    "sonuc_on_tani": "Yüksek Tansiyon Atağı",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K08",
+    "oncelik": 3,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "nabiz", "operator": ">=", "deger": 110 },
+      { "alan": "nabiz", "operator": "<", "deger": 140 }
+    ],
+    "sonuc_on_tani": "Yüksek Nabız (Taşikardi)",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K09",
+    "oncelik": 3,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "nabiz", "operator": ">", "deger": 45 },
+      { "alan": "nabiz", "operator": "<", "deger": 55 }
+    ],
+    "sonuc_on_tani": "Düşük Nabız (Hafif Bradikardi)",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K10",
+    "oncelik": 4,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "tansiyon_buyuk", "operator": ">=", "deger": 140 },
+      { "alan": "tansiyon_buyuk", "operator": "<", "deger": 160 }
+    ],
+    "sonuc_on_tani": "Hafif-Orta Yüksek Tansiyon",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K11",
+    "oncelik": 4,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": ">=", "deger": 37.5 },
+      { "alan": "ates", "operator": "<", "deger": 38.5 },
+      { "alan": "gogus_agrisi", "operator": "==", "deger": false }
+    ],
+    "sonuc_on_tani": "Hafif Ateşli Durum",
+    "risk_seviyesi": "DUSUK",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K12",
+    "oncelik": 5,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": ">=", "deger": 36.0 },
+      { "alan": "ates", "operator": "<", "deger": 37.5 },
+      { "alan": "nabiz", "operator": ">=", "deger": 60 },
+      { "alan": "nabiz", "operator": "<=", "deger": 100 },
+      { "alan": "gogus_agrisi", "operator": "==", "deger": false },
+      { "alan": "agri_seviyesi", "operator": "<=", "deger": 3 }
+    ],
+    "sonuc_on_tani": "Stabil Gözlem Vakası",
+    "risk_seviyesi": "DUSUK",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K13",
+    "oncelik": 3,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "gogus_agrisi", "operator": "==", "deger": true },
+      { "alan": "agri_seviyesi", "operator": ">=", "deger": 6 }
+    ],
+    "sonuc_on_tani": "Şiddetli Göğüs Ağrısı",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K14",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "gogus_agrisi", "operator": "==", "deger": true },
+      { "alan": "tansiyon_buyuk", "operator": ">=", "deger": 160 }
+    ],
+    "sonuc_on_tani": "Yüksek Tansiyonlu Göğüs Ağrısı Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K15",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "tansiyon_buyuk", "operator": "<=", "deger": 85 },
+      { "alan": "tansiyon_kucuk", "operator": "<=", "deger": 55 }
+    ],
+    "sonuc_on_tani": "Ciddi Düşük Tansiyon",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K16",
+    "oncelik": 2,
+    "kosul_birlestirme": "OR",
+    "kosullar": [
+      { "alan": "nabiz", "operator": ">=", "deger": 140 },
+      { "alan": "nabiz", "operator": "<=", "deger": 45 }
+    ],
+    "sonuc_on_tani": "Kritik Nabız / Ritim Bozukluğu Şüphesi",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K17",
+    "oncelik": 1,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "nabiz", "operator": "<=", "deger": 45 },
+      { "alan": "tansiyon_buyuk", "operator": "<=", "deger": 90 }
+    ],
+    "sonuc_on_tani": "Ciddi Düşük Nabız ve Dolaşım Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K18",
+    "oncelik": 3,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "yas", "operator": ">=", "deger": 70 },
+      { "alan": "ates", "operator": ">=", "deger": 38.5 }
+    ],
+    "sonuc_on_tani": "Yaşlı Hastada Yüksek Ateş Riski",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K19",
+    "oncelik": 3,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": ">=", "deger": 38.0 },
+      { "alan": "lokosit", "operator": ">=", "deger": 12000 }
+    ],
+    "sonuc_on_tani": "Bakteriyel Enfeksiyon Şüphesi",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "ACIL_SERVIS"
+  },
+  {
+    "kural_id": "K20",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": ">=", "deger": 38.5 },
+      { "alan": "lokosit", "operator": ">=", "deger": 12000 },
+      { "alan": "nabiz", "operator": ">=", "deger": 110 }
+    ],
+    "sonuc_on_tani": "Ağır Enfeksiyon ve Sepsis Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K21",
+    "oncelik": 1,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "on_tani", "operator": "==", "deger": "Ağır Enfeksiyon ve Sepsis Riski" },
+      { "alan": "lokosit", "operator": ">=", "deger": 15000 },
+      { "alan": "tansiyon_buyuk", "operator": "<=", "deger": 90 }
+    ],
+    "sonuc_on_tani": "Septik Şok Şüphesi",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K22",
+    "oncelik": 2,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": "<=", "deger": 35.0 },
+      { "alan": "nabiz", "operator": "<=", "deger": 60 }
+    ],
+    "sonuc_on_tani": "Düşük Vücut Isısı (Hipotermi)",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K23",
+    "oncelik": 1,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "on_tani", "operator": "==", "deger": "Düşük Vücut Isısı (Hipotermi)" },
+      { "alan": "yas", "operator": ">=", "deger": 65 }
+    ],
+    "sonuc_on_tani": "Yaşlı Hastada Hipotermi Riski",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K24",
+    "oncelik": 1,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "on_tani", "operator": "==", "deger": "Şiddetli Akut Ağrı / Travma Riski" },
+      { "alan": "agri_seviyesi", "operator": ">=", "deger": 9 },
+      { "alan": "lokosit", "operator": ">=", "deger": 12000 }
+    ],
+    "sonuc_on_tani": "Akut Cerrahi Vaka Şüphesi",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "AMELIYATHANE"
+  },
+  {
+    "kural_id": "K25",
+    "oncelik": 3,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "ates", "operator": ">=", "deger": 38.0 },
+      { "alan": "lokosit", "operator": "<=", "deger": 4000 }
+    ],
+    "sonuc_on_tani": "Düşük Lökositli Enfeksiyon Riski",
+    "risk_seviyesi": "ORTA",
+    "onerilen_birim": "YOGUN_BAKIM"
+  },
+  {
+    "kural_id": "K26",
+    "oncelik": 1,
+    "kosul_birlestirme": "AND",
+    "kosullar": [
+      { "alan": "on_tani", "operator": "==", "deger": "Akut Kardiyak Risk" },
+      { "alan": "troponin_yuksek", "operator": "==", "deger": true },
+      { "alan": "yas", "operator": ">=", "deger": 55 }
+    ],
+    "sonuc_on_tani": "55 Yaş Üstü Yüksek Riskli Kalp Krizi Şüphesi",
+    "risk_seviyesi": "YUKSEK",
+    "onerilen_birim": "AMELIYATHANE"
   }
 ]
