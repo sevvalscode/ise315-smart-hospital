@@ -5,18 +5,18 @@ import heapq
 import time
 
 
+def _dugumleri_dogrula(graf, baslangic: str, hedef: str) -> None:
+    """Başlangıç ve hedef düğümlerinin grafta bulunduğunu doğrular."""
+    if baslangic not in graf.dugumler:
+        raise KeyError(f"Graf içinde '{baslangic}' adlı başlangıç düğümü bulunamadı.")
+    if hedef not in graf.dugumler:
+        raise KeyError(f"Graf içinde '{hedef}' adlı hedef düğümü bulunamadı.")
+
+
 def bfs(graf, baslangic: str, hedef: str) -> dict:
     """Genişlik öncelikli arama ile en az adımlı yolu bulur."""
     baslangic_zamani = time.perf_counter()
-
-    if baslangic == hedef:
-        return {
-            "algoritma": "BFS",
-            "yol": [baslangic],
-            "maliyet": 0,
-            "genisletilen_dugum": 0,
-            "sure": time.perf_counter() - baslangic_zamani,
-        }
+    _dugumleri_dogrula(graf, baslangic, hedef)
 
     open_listesi = deque([(baslangic, [baslangic], 0)])
     closed_listesi = set()
@@ -56,15 +56,7 @@ def bfs(graf, baslangic: str, hedef: str) -> dict:
 def dfs(graf, baslangic: str, hedef: str) -> dict:
     """Derinlik öncelikli arama ile bir yol bulur."""
     baslangic_zamani = time.perf_counter()
-
-    if baslangic == hedef:
-        return {
-            "algoritma": "DFS",
-            "yol": [baslangic],
-            "maliyet": 0,
-            "genisletilen_dugum": 0,
-            "sure": time.perf_counter() - baslangic_zamani,
-        }
+    _dugumleri_dogrula(graf, baslangic, hedef)
 
     # OPEN yığını (stack): (mevcut_dugum, buraya_gelen_yol, toplam_maliyet)
     open_listesi = [(baslangic, [baslangic], 0)]
@@ -103,19 +95,10 @@ def dfs(graf, baslangic: str, hedef: str) -> dict:
     }
 
 
-
 def ucs(graf, baslangic: str, hedef: str) -> dict:
     """Tekdüze maliyetli arama ile en düşük maliyetli yolu bulur."""
     baslangic_zamani = time.perf_counter()
-
-    if baslangic == hedef:
-        return {
-            "algoritma": "UCS",
-            "yol": [baslangic],
-            "maliyet": 0,
-            "genisletilen_dugum": 0,
-            "sure": time.perf_counter() - baslangic_zamani,
-        }
+    _dugumleri_dogrula(graf, baslangic, hedef)
 
     # Öncelik kuyruğunda: (toplam_maliyet, dugum, buraya_gelen_yol)
     open_kuyrugu = [(0, baslangic, [baslangic])]
