@@ -25,7 +25,7 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
 
     baslangic_zamani = time.perf_counter()
 
-    # OPEN ve CLOSED listeleri
+    # OPEN ve CLOSED listeleri (Sıradaki düğümleri ve incelenen düğümleri tutar)
     open_list = [baslangic]
     closed_list = []
 
@@ -48,6 +48,7 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
         # Hedef bulunduysa yolu oluştur.
         if mevcut == hedef:
             yol = []
+            genisletilen_dugum = len(closed_list) + 1 if baslangic != hedef else 0
             dugum = hedef
 
             while dugum is not None:
@@ -58,11 +59,13 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
 
             return {
                 "yol": yol,
-                "toplam_maliyet": yol_maliyetleri[hedef],
-                "genisletilen_dugum_sayisi": len(closed_list),
-                "calisma_suresi": time.perf_counter() - baslangic_zamani,
+                "maliyet": yol_maliyetleri[hedef],
+                "algoritma": "Greedy Best-First",
+                "genisletilen_dugum": genisletilen_dugum,
+                "sure": time.perf_counter() - baslangic_zamani,
                 "acik_liste": open_list,
                 "kapali_liste": closed_list
+                
             }
 
         # Mevcut düğümü incelenmiş olarak işaretle.
@@ -87,10 +90,11 @@ def greedy_best_first(graf, baslangic: str, hedef: str, sezgisel) -> dict:
     # Hedefe ulaşılmadıysa
     return {
         "yol": [],
-        "toplam_maliyet": None,
-        "genisletilen_dugum_sayisi": len(closed_list),
-        "calisma_suresi": time.perf_counter() - baslangic_zamani,
+        "maliyet": None,
+        "genisletilen_dugum": len(closed_list),
+        "sure": time.perf_counter() - baslangic_zamani,
         "acik_liste": open_list,
+        "algoritma": "Greedy Best-First",
         "kapali_liste": closed_list
     }
 
@@ -110,7 +114,7 @@ def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
     ebeveyn = {baslangic: None}
 
     # Genişletilen düğüm sayısını tutar.
-    genisletilen_dugum_sayisi = 0
+    genisletilen_dugum = 0
 
     while open_list:
 
@@ -125,8 +129,9 @@ def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
         # Hedef bulunduysa yolu oluştur.
         if mevcut == hedef:
             yol = []
+            if baslangic != hedef:
+             genisletilen_dugum += 1
             dugum = hedef
-
             while dugum is not None:
                 yol.append(dugum)
                 dugum = ebeveyn[dugum]
@@ -134,16 +139,17 @@ def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
             yol.reverse()
 
             return {
+                "algoritma": "A*",
                 "yol": yol,
-                "toplam_maliyet": g_maliyetleri[hedef],
-                "genisletilen_dugum_sayisi": genisletilen_dugum_sayisi,
-                "calisma_suresi": time.perf_counter() - baslangic_zamani,
+                "maliyet": g_maliyetleri[hedef],
+                "genisletilen_dugum": genisletilen_dugum,
+                "sure": time.perf_counter() - baslangic_zamani,
                 "acik_liste": open_list,
                 "kapali_liste": closed_list
             }
         # Mevcut düğümü CLOSED listesine ekle.
         closed_list.append(mevcut)
-        genisletilen_dugum_sayisi += 1
+        genisletilen_dugum += 1
 
         # Mevcut düğümün komşularını incele.
         for komsu, kenar_maliyeti in graf.komsular(mevcut):
@@ -164,10 +170,11 @@ def a_yildiz(graf, baslangic: str, hedef: str, sezgisel) -> dict:
 
     # OPEN listesi boşaldıysa hedefe ulaşılamamıştır.
     return {
+        "algoritma": "A*",
         "yol": [],
-        "toplam_maliyet": None,
-        "genisletilen_dugum_sayisi": genisletilen_dugum_sayisi,
-        "calisma_suresi": time.perf_counter() - baslangic_zamani,
+        "maliyet": None,
+        "genisletilen_dugum": genisletilen_dugum,
+        "sure": time.perf_counter() - baslangic_zamani,
         "acik_liste": open_list,
         "kapali_liste": closed_list
     }
