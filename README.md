@@ -125,3 +125,61 @@ python -m pytest -q
 ```
 
 Üye 2 testleri özellikle PEAS fonksiyonlarını, üç haritanın şemaya uygunluğunu, graf yüklemeyi, yönlü/yönsüz kenarları, blok/kat/koordinat metaverisini, harita bağlantılılığını ve Manhattan sezgiseli için kenar maliyeti alt sınırını kontrol eder.
+
+## Üye 6 – Kaynak Paylaşım Oyunu ve Minimax
+
+Üye 6 kapsamındaki teslim dosyaları:
+
+- `src/modul3_rekabetci/oyun_durumu.py`: Oyun durumu sınıfı (`OyunDurumu`), hamleler, hamle uygulama, terminal kontrolü, fayda fonksiyonu ve başlangıç durumu oluşturma.
+- `src/modul3_rekabetci/minimax.py`: Sıfırdan yazılmış Minimax algoritması (`minimax()`) ve karar fonksiyonu (`minimax_karar()`).
+- `tests/test_uye6.py`: Oyun kuralları ve Minimax kararı testleri.
+
+### Oyun tasarımı
+
+İki oyunculu, sıfır toplamlı, sıralı hamleli bir kaynak paylaşım oyunudur (AIMA 4. baskı, Bölüm 5.1–5.2).
+
+- **MAX = Acil Vaka Koordinatörü:** Acil hastaya (Modül 4/5 çıktısı) kaynak ayırmak ister.
+- **MIN = Planlı Operasyon Yönetimi:** `planli_vakalar.json` içindeki planlı vakalara kaynak ayırmak ister.
+- **Durum:** Boştaki kaynaklar (`kaynaklar.json`), acil vaka, bekleyen planlı vakalar, hamle sırası ve o ana kadarki atamalar.
+- **Hamle:** Sırası gelen oyuncu, kaynakları yeterli olan bir vakaya kaynak atar (hamle = vaka id'si, ör. `H001`, `P001`) ya da `BEKLE` diyerek pas geçer. Atanan vakanın `kaynak_ihtiyaci` boştaki kaynaklardan düşülür.
+- **Terminal koşulu:** İki oyuncu art arda `BEKLE` derse ya da hiçbir oyuncunun kaynak ayırabileceği vaka kalmazsa oyun biter.
+- **Fayda (UTILITY):** `fayda = aciliyet_puani (acil vaka kaynak aldıysa) − kaynak alan planlı vakaların oncelik_puani toplamı`. MAX bu değeri büyütmek, MIN küçültmek ister.
+
+| AIMA fonksiyonu | Koddaki karşılığı |
+|---|---|
+| `ACTIONS(s)` | `OyunDurumu.hamleler()` |
+| `RESULT(s, a)` | `OyunDurumu.uygula(hamle)` |
+| `IS-TERMINAL(s)` | `OyunDurumu.terminal_mi()` |
+| `UTILITY(s)` | `OyunDurumu.fayda()` |
+
+Başlangıç durumu `baslangic_durumu(kaynaklar, acil_vaka, planli_vakalar)` ile kurulur; veriler `dogrula_kaynaklar()` ve `dogrula_planli_vakalar()` ile doğrulanır. `dosyadan_baslangic_durumu(acil_vaka)` ise `data/kaynaklar/` dosyalarını ortak `json_oku()` ile okur. Acil vaka sözlüğü `acil_vaka_olustur(vaka_id, aciliyet_puani, kaynak_ihtiyaci, onerilen_birim)` ile oluşturulur.
+
+### `minimax_karar()` çıktısı
+
+`minimax_karar(durum, derinlik)` aşağıdaki sözlüğü döndürür:
+
+| Anahtar | Açıklama |
+|---|---|
+| `secilen_hamle` | Seçilen vaka id'si veya `"BEKLE"` (oyun zaten bitmişse `None`) |
+| `secilen_kaynak` | Seçilen vakaya ayrılan kaynaklar (`BEKLE` ise `{}`) |
+| `secilen_hedef_birim` | Acil vaka seçildiyse `onerilen_birim`, aksi halde `None` |
+| `minimax_skoru` | Seçilen hamlenin Minimax değeri |
+| `hamle_degerleri` | Kökteki her hamlenin Minimax değeri |
+| `genisletilen_dugum` | Arama sırasında incelenen düğüm sayısı (kök dahil) |
+
+Örnek (1 ameliyathane, acil vaka 30 puan, P001 = 60, P002 = 45): `H001 → +30`, `BEKLE → −60` olduğundan MAX `H001` hamlesini seçer ve `minimax_skoru = 30` olur.
+
+### Üye 7 için not
+
+- **`degerlendir()`:** `OyunDurumu.degerlendir()`, derinlik sınırına gelindiğinde ve oyun bitmemişse kullanılır. Şu an geçici olarak `fayda()` değerini döndürür; Üye 7 statik değerlendirme fonksiyonunu bu metodun içine yazmalıdır. `minimax()` bu metodu otomatik olarak çağırır.
+- **`genisletilen_dugum`:** Minimax ile Alfa-Beta karşılaştırmasında (`budama_analizi.py`) düğüm sayısı olarak bu değer kullanılabilir. Sayaç `minimax_karar()` başında sıfırlanır (kök = 1); `minimax()` doğrudan çağrılırsa sayaç sıfırlanmaz. Alfa-Beta da aynı kuralla (kök dahil) saymalıdır ki karşılaştırma adil olsun.
+
+### Üye 6 testleri
+
+Proje kök dizininde:
+
+```bash
+python -m pytest -q tests/test_uye6.py
+```
+
+Testler başlangıç hamlelerini, `uygula()` metodunun orijinal durumu değiştirmediğini, iki terminal koşulunu, MAX ve MIN önce oynadığında doğru kararı, `minimax()` fonksiyonunun doğrudan değerini ve gerçek `data/kaynaklar/` dosyalarıyla çalışmayı kontrol eder.
