@@ -34,10 +34,11 @@ dışı operatör anlamsızdır → ValueError.
       — önce risk, sonra öncelik, sonra özgüllük. Son ateşlenen kural
       genelde en düşük öncelikli olur; triyajda bu kuralı seçmek yanıltıcıdır.
 
-Eksik kanıt izi `set[tuple[str, str]]` olarak toplanır; her kayıt
-`(kural_id, alan)`. Ateşlenen kuralların kayıtları çıktıda filtrelenir —
-kural sonuçta DOGRU olarak karara dönüştüyse, o kuraldaki eski bilinmezlik
-artık alakasızdır.
+Eksik kanıt izi `set[tuple[str, str]]` her döngü turunun başında sıfırlanır.
+Döngü durduğunda (hiç DOGRU kural kalmadığında) izde kalanlar, güncel olgu
+durumuyla hâlâ BILINMIYOR olan kurallardır — ayrı bir "ateşlenenleri
+filtrele" adımına gerek yok, çünkü `ateslenen_id`'daki kurallar her turda
+`continue` ile atlanır.
 """
 
 from enum import Enum
@@ -224,8 +225,12 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
         - "on_tani", "risk_seviyesi", "onerilen_birim": ana karar (hiç
           kural ateşlenmemişse hepsi None).
         - "ateslenen_kurallar": ateşlenme sırasına göre kural_id listesi.
-        - "eksik_kanit": `{"kural_id", "alan"}` sözlüklerinden sıralı liste;
-          ateşlenen kuralların eski bilinmezlikleri filtrelenmiştir.
+        - "eksik_kanit": `{"kural_id", "alan"}` sözlüklerinden sıralı liste —
+          döngünün son turunda hâlâ BILINMIYOR olan kuralların bilinmeyen
+          alanları.
+        - "son_olgular": döngü bittiğindeki genişletilmiş olgu sözlüğü
+          (hasta alanları + ateşlenen kuralların türettiği True olgular).
+          Açıklama modülü koşul değerlerini buradan okur.
     """
     kurallar = _kurallari_normalize_et(kurallar)
     olgular_genis = _olgulari_genislet(olgular, kurallar)
@@ -234,6 +239,7 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
     eksik_kanit_izi = set()
 
     while True:
+        eksik_kanit_izi = set()
         adaylar = []
         for kural in kurallar:
             if kural["kural_id"] in ateslenen_id:
@@ -253,9 +259,7 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
 
     karar = _ana_karari_sec(ateslenen_kurallar)
     eksik_kanit = [
-        {"kural_id": kid, "alan": alan}
-        for kid, alan in sorted(eksik_kanit_izi)
-        if kid not in ateslenen_id
+        {"kural_id": kid, "alan": alan} for kid, alan in sorted(eksik_kanit_izi)
     ]
 
     return {
@@ -264,4 +268,5 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
         "onerilen_birim": karar["onerilen_birim"] if karar else None,
         "ateslenen_kurallar": [k["kural_id"] for k in ateslenen_kurallar],
         "eksik_kanit": eksik_kanit,
+        "son_olgular": olgular_genis,
     }
