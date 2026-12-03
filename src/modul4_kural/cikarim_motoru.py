@@ -20,9 +20,19 @@ Türetilmiş olgular: Döngüden önce tüm `sonuc_on_tani` değerleri olgulara
 False olarak eklenir — türetilmiş bir olguya bakan kural ilk turda
 KeyError atmasın. Hasta alanıyla isim çakışırsa ValueError.
 
-Ana karar: ateşlenenler içinden en yüksek `risk_seviyesi` olan kural seçilir
-(YUKSEK > ORTA > DUSUK, eşitlikte en küçük `oncelik`). Son ateşlenen kural
-genelde en düşük öncelikli olur; triyajda bu kuralı seçmek yanıltıcıdır.
+Kural tabanı normalize edilir: `{"alan":"on_tani", "operator":"==", "deger":X}`
+biçimindeki koşul, türetilmiş olgu adını doğrudan alana taşır:
+`{"alan":X, "operator":"==", "deger":true}`. Böylece Üye 8'in "on_tani
+üzerine yazma" biçimindeki yazımı korunur, ama motorumuzun "her ön tanı
+ayrı boolean olgu" tasarımıyla uyumlu çalışır. `on_tani` alanında `==`
+dışı operatör anlamsızdır → ValueError.
+
+Çakışma çözümü (ateşleme sırası) ve ana karar seçimi:
+    - Ateşleme: `(oncelik, -len(kosullar), kural_id)` küçük kazanır —
+      Üye 8'in `bilgi_tabani.kural_sirasi` ile birebir uyumlu.
+    - Ana karar: `(risk_seviyesi, -oncelik, len(kosullar))` büyük kazanır
+      — önce risk, sonra öncelik, sonra özgüllük. Son ateşlenen kural
+      genelde en düşük öncelikli olur; triyajda bu kuralı seçmek yanıltıcıdır.
 
 Eksik kanıt izi `set[tuple[str, str]]` olarak toplanır; her kayıt
 `(kural_id, alan)`. Ateşlenen kuralların kayıtları çıktıda filtrelenir —
@@ -137,6 +147,34 @@ def _kural_degerlendir(
     return varsayilan
 
 
+def _kurallari_normalize_et(kurallar: list) -> list:
+    """`on_tani` alanı kullanan koşulları türetilmiş olgu adına çevirir.
+
+    `{"alan":"on_tani", "operator":"==", "deger":X}` → `{"alan":X,
+    "operator":"==", "deger":true}`. Diğer koşullara dokunmaz, orijinal
+    listeyi değiştirmez (yeni liste döndürür). `on_tani` alanında `==`
+    dışı operatör için ValueError.
+    """
+    normalize = []
+    for kural in kurallar:
+        yeni_kosullar = []
+        for kosul in kural["kosullar"]:
+            if kosul["alan"] == "on_tani":
+                if kosul["operator"] != "==":
+                    raise ValueError(
+                        f"kural {kural['kural_id']}: 'on_tani' alanında "
+                        f"'{kosul['operator']}' operatörü desteklenmiyor; "
+                        "yalnız '==' kullanılabilir."
+                    )
+                yeni_kosullar.append(
+                    {"alan": kosul["deger"], "operator": "==", "deger": True}
+                )
+            else:
+                yeni_kosullar.append(kosul)
+        normalize.append({**kural, "kosullar": yeni_kosullar})
+    return normalize
+
+
 def _olgulari_genislet(olgular: dict, kurallar: list) -> dict:
     """Türetilmiş olgu alanlarını False ile doldurarak olguların kopyasını döndürür.
 
@@ -166,7 +204,11 @@ def _ana_karari_sec(ateslenen_kurallar: list) -> dict | None:
         return None
     return max(
         ateslenen_kurallar,
-        key=lambda k: (_RISK_SIRASI.get(k["risk_seviyesi"], 0), -k["oncelik"]),
+        key=lambda k: (
+            _RISK_SIRASI.get(k["risk_seviyesi"], 0),
+            -k["oncelik"],
+            len(k["kosullar"]),
+        ),
     )
 
 
@@ -185,6 +227,7 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
         - "eksik_kanit": `{"kural_id", "alan"}` sözlüklerinden sıralı liste;
           ateşlenen kuralların eski bilinmezlikleri filtrelenmiştir.
     """
+    kurallar = _kurallari_normalize_et(kurallar)
     olgular_genis = _olgulari_genislet(olgular, kurallar)
     ateslenen_id = set()
     ateslenen_kurallar = []
@@ -200,7 +243,10 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
                 adaylar.append(kural)
         if not adaylar:
             break
-        secilen = min(adaylar, key=lambda k: k["oncelik"])
+        secilen = min(
+            adaylar,
+            key=lambda k: (k["oncelik"], -len(k["kosullar"]), k["kural_id"]),
+        )
         ateslenen_id.add(secilen["kural_id"])
         ateslenen_kurallar.append(secilen)
         olgular_genis[secilen["sonuc_on_tani"]] = True
