@@ -224,6 +224,7 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
     Döndürülen sözlük:
         - "on_tani", "risk_seviyesi", "onerilen_birim": ana karar (hiç
           kural ateşlenmemişse hepsi None).
+        - "secilen_kural_id": ana karar olarak seçilen kuralın ID'si.
         - "ateslenen_kurallar": ateşlenme sırasına göre kural_id listesi.
         - "eksik_kanit": `{"kural_id", "alan"}` sözlüklerinden sıralı liste —
           döngünün son turunda hâlâ BILINMIYOR olan kuralların bilinmeyen
@@ -236,7 +237,6 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
     olgular_genis = _olgulari_genislet(olgular, kurallar)
     ateslenen_id = set()
     ateslenen_kurallar = []
-    eksik_kanit_izi = set()
 
     while True:
         eksik_kanit_izi = set()
@@ -266,6 +266,7 @@ def ileri_zincirleme(olgular: dict, kurallar: list) -> dict:
         "on_tani": karar["sonuc_on_tani"] if karar else None,
         "risk_seviyesi": karar["risk_seviyesi"] if karar else None,
         "onerilen_birim": karar["onerilen_birim"] if karar else None,
+        "secilen_kural_id": karar["kural_id"] if karar else None,
         "ateslenen_kurallar": [k["kural_id"] for k in ateslenen_kurallar],
         "eksik_kanit": eksik_kanit,
         "son_olgular": olgular_genis,
