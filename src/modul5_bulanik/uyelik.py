@@ -9,7 +9,7 @@ def _gecerli_sayi_mi(deger) -> bool:
 
 def ucgen(x: float, a: float, b: float, c: float) -> float:
     """Üçgen üyelik fonksiyonunun üyelik derecesini döndürür."""
-   if not _gecerli_sayi_mi(x):
+    if not _gecerli_sayi_mi(x):
         return 0.0
     if x == b:
         return 1.0
