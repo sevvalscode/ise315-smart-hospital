@@ -169,10 +169,18 @@ class OyunDurumu:
     def degerlendir(self) -> float:
         """Derinlik sınırında, oyun bitmemişse kullanılan tahmini değer.
 
-        NOT: Üye 7 statik değerlendirme fonksiyonu buraya bağlanacak.
-        Şimdilik o ana kadarki atamaların skoru kullanılır.
+        Gerçekleşen atamalara, her tarafın yapabileceği bir sonraki
+        en değerli atamanın yarısını ekler veya çıkarır.
         """
-        return self.fayda()
+        acil_firsat = max(
+            (vaka["aciliyet_puani"] for vaka in self._atanabilir_vakalar(MAX)),
+            default=0.0,
+        )
+        planli_firsat = max(
+            (vaka["oncelik_puani"] for vaka in self._atanabilir_vakalar(MIN)),
+            default=0.0,
+        )
+        return self.fayda() + 0.5 * (acil_firsat - planli_firsat)
 
 
 def acil_vaka_olustur(
