@@ -2,5 +2,7 @@
 
 
 def arayuz_calistir() -> None:
-    """Arayüzü başlatır."""
-    pass
+    """Arayüzü başlatır (Tkinter masaüstü uygulaması: src/arayuz/masaustu)."""
+    from src.arayuz.masaustu.uygulama import baslat
+
+    baslat()

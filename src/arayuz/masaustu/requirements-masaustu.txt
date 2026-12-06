@@ -1,0 +1,5 @@
+# Üye 11 masaüstü uygulaması — yalnızca grafik ve test için.
+# Tkinter Python ile birlikte gelir (Windows python.org kurulumu).
+# Algoritmaların hiçbiri dış kütüphane kullanmaz.
+matplotlib>=3.7
+pytest>=7

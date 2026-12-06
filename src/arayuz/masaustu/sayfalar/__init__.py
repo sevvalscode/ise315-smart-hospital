@@ -1,0 +1,1 @@
+"""Uygulamanın on bölümü."""
