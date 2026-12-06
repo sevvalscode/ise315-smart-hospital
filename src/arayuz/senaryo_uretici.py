@@ -1,12 +1,6 @@
 """Canlı demo için rastgele acil durum senaryosu üretir."""
 
 
-def rastgele_senaryo(tohum: int | None = None) -> dict:
-    """Rastgele hasta, konum ve kaynak durumu içeren senaryo döndürür.
-
-    Uygulama: src/arayuz/masaustu/senaryo.py (Üye 11). Aynı tohum aynı senaryoyu üretir.
-    """
-    from src.arayuz.masaustu.adaptorler import veri_yukle
-    from src.arayuz.masaustu.senaryo import rastgele_senaryo_uret
-
-    return rastgele_senaryo_uret(veri_yukle(), tohum=tohum)
+def rastgele_senaryo() -> dict:
+    """Rastgele hasta, konum ve kaynak durumu içeren senaryo döndürür."""
+    pass
