@@ -9,7 +9,7 @@ Hastane yerleşkesinde acil durum yönetimini 5 yapay zeka modülüyle çözen u
 | Modül | Konu | Yöntem |
 |---|---|---|
 | 1 | Ajan mimarisi | PEAS tablosu, ortam karakterizasyonu |
-| 2 | Rota bulma | BFS, DFS/IDS, UCS, Greedy, A* |
+| 2 | Rota bulma | BFS, DFS, UCS, Greedy, A* |
 | 3 | Kaynak dağıtımı | Minimax ve Alfa-Beta budama |
 | 4 | Tıbbi karar destek | Kural tabanı, ileri zincirleme, açıklama |
 | 5 | Bulanık triyaj | Mamdani çıkarımı, ağırlık merkezi |
@@ -52,7 +52,7 @@ tests/
 | :--- | :--- | :--- | :--- |
 | **Üye 1** | Proje Koordinatörü & Sistem Mimarı | `main.py`, `src/ortak/`, `docs/` (birleştirme) | Modüller arası veri akışı, mimari tasarım, JSON veri sözleşmesi, GitHub organizasyonu ve sistem entegrasyonu. |
 | **Üye 2** | Ajan & Durum Uzayı Modelleme Uzmanı | `src/modul1_ajan/peas.py`, `src/modul2_arama/hastane_grafi.py`, `data/graflar/` | PEAS formülasyonu, ortam analizi ve yerleşke durum uzayı graf modelinin (G = (V, E)) kurulması. |
-| **Üye 3** | Bilgisiz Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgisiz_arama.py` | BFS, DFS/IDS ve UCS çekirdek algoritmaları ve veri yapıları (OPEN/CLOSED listeleri). |
+| **Üye 3** | Bilgisiz Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgisiz_arama.py` | BFS, DFS ve UCS çekirdek algoritmaları ve veri yapıları (OPEN/CLOSED listeleri). |
 | **Üye 4** | Bilgili Arama Algoritmaları Sorumlusu | `src/modul2_arama/bilgili_arama.py` | Greedy Best-First, $A^*$ algoritması ve sezgisel fonksiyon (h(n))tasarımı. |
 | **Üye 5** | Arama Performans & Kıyaslama Sorumlusu | `src/modul2_arama/karsilastirma.py` | 5 arama algoritmasını aynı senaryolarda çalıştırıp yol maliyeti, süre ve genişletilen düğüm kıyaslaması üretme. |
 | **Üye 6** | Rekabetçi Arama & Minimax Sorumlusu | `src/modul3_rekabetci/oyun_durumu.py`, `minimax.py`, `data/kaynaklar/` | Kaynak paylaşım oyunu ağacı (durum, hamleler, bitiş koşulu) ve Minimax algoritması tasarımı. |
